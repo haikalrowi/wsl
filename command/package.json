@@ -1,0 +1,61 @@
+{
+  "name": "command",
+  "publisher": "wsl",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.0.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "scripts": {
+    "link:code": "node link.js .vscode",
+    "link:remote": "node link.js .vscode-server",
+    "link:codium": "node link.js .vscode-oss",
+    "link:insiders": "node link.js .vscode-insiders"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "command.copySelectionAsJsonString",
+        "category": "command",
+        "title": "copy selection as json string",
+        "eval": "vscode.window.activeTextEditor && vscode.env.clipboard.writeText(JSON.stringify(vscode.window.activeTextEditor.document.getText(vscode.window.activeTextEditor.selection)))"
+      },
+      {
+        "command": "command.runSelectionAsTask",
+        "category": "command",
+        "title": "run selection as task",
+        "eval": "vscode.window.activeTextEditor && !vscode.window.activeTextEditor.selection.isEmpty && vscode.tasks.executeTask(new vscode.Task({ type: 'shell' }, vscode.TaskScope.Global, 'command.runSelectionAsTask', 'command', new vscode.ShellExecution(vscode.window.activeTextEditor.document.getText(vscode.window.activeTextEditor.selection))))"
+      },
+      {
+        "command": "command.gitDiffHead",
+        "category": "command",
+        "title": "git diff head",
+        "program": "git",
+        "args": [
+          "--no-pager",
+          "diff",
+          "HEAD",
+          "--",
+          "${file}"
+        ]
+      },
+      {
+        "command": "command.gitDiffHeadOutput",
+        "category": "command",
+        "title": "git diff head output",
+        "program": "git",
+        "args": [
+          "--no-pager",
+          "diff",
+          "HEAD",
+          "--output=${file}.diff",
+          "--",
+          "${file}"
+        ]
+      }
+    ]
+  }
+}
