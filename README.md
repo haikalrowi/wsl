@@ -80,7 +80,7 @@
         }
 
         p2() {
-          bash -cx "$(curl -fsSL https://github.com/haikalrowi/wsl/raw/HEAD/install.sh)"
+          bash -ci "$(curl -fsSL https://github.com/haikalrowi/wsl/raw/HEAD/install.sh)"
         }
 
         confirm_run p1
