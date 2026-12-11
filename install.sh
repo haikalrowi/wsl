@@ -16,14 +16,14 @@ cd $DFCU
 git checkout HEAD src/common-utils &&
 rm -rf src/common-utils/bin src/common-utils/scripts &&
 sudo INSTALLZSH="false" \
- INSTALLOHMYZSH="false" \
- INSTALLOHMYZSHCONFIG="false" \
- UPGRADEPACKAGES="false" \
- bash src/common-utils/install.sh
+INSTALLOHMYZSH="false" \
+INSTALLOHMYZSHCONFIG="false" \
+UPGRADEPACKAGES="false" \
+bash src/common-utils/install.sh
 git checkout HEAD src/node &&
 sudo NODEGYPDEPENDENCIES="false" \
- NPMVERSION="latest" \
- bash src/node/install.sh
+NPMVERSION="latest" \
+bash src/node/install.sh
 )
 
 : '
@@ -35,8 +35,8 @@ curl -fsSL https://bun.com/install | bash
 : '
 [playwright]
 https://playwright.dev/docs/browsers#chromium-headless-shell
-npx playwright install chromium --with-deps --only-shell
 '
+npx playwright install chromium --with-deps --only-shell
 
 : '
 [devtunnel]
@@ -74,7 +74,7 @@ https://brew.sh/
 https://docs.brew.sh/Homebrew-on-Linux
 (
 sudo apt-get install -y build-essential procps curl file git
-NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 echo 'eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"' >> ~/.bashrc
 )
@@ -88,14 +88,14 @@ https://cli.github.com/manual/gh_auth_setup-git
 '
 (
 (type -p wget >/dev/null || (sudo apt update && sudo apt install wget -y)) \
- && sudo mkdir -p -m 755 /etc/apt/keyrings \
- && out=$(mktemp) && wget -nv -O$out https://cli.github.com/packages/githubcli-archive-keyring.gpg \
- && cat $out | sudo tee /etc/apt/keyrings/githubcli-archive-keyring.gpg > /dev/null \
- && sudo chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg \
- && sudo mkdir -p -m 755 /etc/apt/sources.list.d \
- && echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null \
- && sudo apt update \
- && sudo apt install gh -y
+&& sudo mkdir -p -m 755 /etc/apt/keyrings \
+&& out=$(mktemp) && wget -nv -O$out https://cli.github.com/packages/githubcli-archive-keyring.gpg \
+&& cat $out | sudo tee /etc/apt/keyrings/githubcli-archive-keyring.gpg > /dev/null \
+&& sudo chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg \
+&& sudo mkdir -p -m 755 /etc/apt/sources.list.d \
+&& echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null \
+&& sudo apt update \
+&& sudo apt install gh -y
 gh auth login
 gh auth setup-git
 git config --global user.name "$(gh api user --jq .login)"
