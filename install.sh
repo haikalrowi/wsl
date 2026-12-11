@@ -33,6 +33,12 @@ curl -fsSL https://bun.com/install | bash
 '
 
 : '
+[playwright]
+https://playwright.dev/docs/browsers#chromium-headless-shell
+npx playwright install chromium --with-deps --only-shell
+'
+
+: '
 [devtunnel]
 https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/get-started?tabs=linux
 curl -sL https://aka.ms/DevTunnelCliInstall | bash
