@@ -72,13 +72,13 @@ curl -sSL https://install.python-poetry.org | python3 -
 [brew]
 https://brew.sh/
 https://docs.brew.sh/Homebrew-on-Linux
-'
 (
 sudo apt-get install -y build-essential procps curl file git
 NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 echo 'eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"' >> ~/.bashrc
 )
+'
 
 : '
 [gh]
