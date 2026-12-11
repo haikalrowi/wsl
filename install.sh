@@ -24,6 +24,7 @@ git checkout HEAD src/node &&
 sudo NODEGYPDEPENDENCIES="false" \
 NPMVERSION="latest" \
 bash src/node/install.sh
+. ~/.bashrc
 )
 
 : '
