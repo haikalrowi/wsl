@@ -6,6 +6,7 @@
 
 - [![grep.app](https://www.google.com/s2/favicons?sz=32&domain=grep.app)](https://grep.app/)
   [![prettier.io/playground](https://www.google.com/s2/favicons?sz=32&domain=prettier.io)](https://prettier.io/playground)
+  [![dprint.dev/playground](https://www.google.com/s2/favicons?sz=32&domain=dprint.dev)](https://dprint.dev/playground#plugin/shfmt)
   [![play.tailwindcss.com](https://www.google.com/s2/favicons?sz=32&domain=play.tailwindcss.com)](https://play.tailwindcss.com/)
   [![colors.eva.design](https://www.google.com/s2/favicons?sz=32&domain=colors.eva.design)](https://colors.eva.design/)
   [![omatsuri.app](https://www.google.com/s2/favicons?sz=32&domain=omatsuri.app)](https://omatsuri.app/)
