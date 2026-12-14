@@ -24,8 +24,15 @@
 - ```md
   rm -rf .next/ && pnpm run dev
   rm -rf .next/ && pnpm run build && pnpm run start
-  rm -rf node_modules/ && pnpm install && pnpm outdated
-  rm -rf node_modules/ && pnpm update --no-save --lockfile-only --ignore-pnpmfile && pnpm outdated
+  pnpm clean && pnpm install && pnpm outdated
+  pnpm clean && pnpm update --no-save --lockfile-only --ignore-pnpmfile && pnpm outdated
+  ```
+
+- ```md
+  pnpm cache delete
+  pnpm store prune
+  rm -rf "$(pnpm store path)"
+  npm cache clean --force
   ```
 
 ## with `shadcn`
