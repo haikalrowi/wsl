@@ -93,9 +93,14 @@
       "docs": "- https://www.storyblok.com/docs/quickstarts",
       "name": "next-storyblok",
       "type": "registry:item",
-      "dependencies": ["@storyblok/react@~5.2.0"],
+      "dependencies": ["@storyblok/react@~4.7.0"],
       "devDependencies": ["storyblok@~4.0.0"],
       "files": [
+        {
+          "path": "./src/next-storyblok/components-storyblok-bridge.tsx",
+          "type": "registry:item",
+          "target": "~/components/storyblok-bridge.tsx"
+        },
         {
           "path": "./src/next-storyblok/components-storyblok-context.tsx",
           "type": "registry:item",
