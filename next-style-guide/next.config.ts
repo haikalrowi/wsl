@@ -1,3 +1,4 @@
+import { env } from "@/utils/env";
 import { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -7,7 +8,7 @@ const nextConfig: NextConfig = {
   //     destination: "/:locale",
   //   },
   // ],
-  // trailingSlash: true,
+  trailingSlash: env.TRAILING_SLASH,
   // images: {
   //   unoptimized: true,
   // },

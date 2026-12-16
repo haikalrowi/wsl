@@ -5,7 +5,7 @@ import { NextRequest } from "next/server";
 const I18nMiddleware = createI18nMiddleware({
   locales: env.LOCALES,
   defaultLocale: env.DEFAULT_LOCALE,
-  // urlMappingStrategy: "rewrite",
+  urlMappingStrategy: env.URL_MAPPING_STRATEGY,
 });
 
 export function proxy(request: NextRequest) {
