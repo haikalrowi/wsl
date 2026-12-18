@@ -30,6 +30,12 @@
         "eval": "vscode.window.activeTextEditor && !vscode.window.activeTextEditor.selection.isEmpty && vscode.tasks.executeTask(new vscode.Task({ type: 'shell' }, vscode.TaskScope.Global, 'command.runSelectionAsTask', 'command', new vscode.ShellExecution(vscode.window.activeTextEditor.document.getText(vscode.window.activeTextEditor.selection))))"
       },
       {
+        "command": "command.pinEditor",
+        "category": "command",
+        "title": "pin editor",
+        "eval": "vscode.commands.executeCommand('workbench.action.pinEditor')"
+      },
+      {
         "command": "command.gitDiffHead",
         "category": "command",
         "title": "git diff head",
