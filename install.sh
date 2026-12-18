@@ -27,7 +27,7 @@ https://pnpm.io/installation
 https://pnpm.io/cli/runtime
 '
 curl -fsSL https://get.pnpm.io | sh -
-bash -cl "pnpm runtime set node lts -g"
+bash -ci "pnpm runtime set node lts -g"
 
 : '
 [bun]
@@ -39,7 +39,7 @@ curl -fsSL https://bun.com/install | bash
 [playwright]
 https://playwright.dev/docs/browsers#chromium-headless-shell
 '
-bash -cl "npx --yes playwright install chromium --with-deps --only-shell"
+bash -ci "npx --yes playwright install chromium --with-deps --only-shell"
 
 : '
 [cloudflared]
@@ -56,7 +56,7 @@ https://docs.astral.sh/uv/getting-started/installation/#standalone-installer
 https://docs.astral.sh/uv/guides/install-python/#getting-started
 '
 curl -LsSf https://astral.sh/uv/install.sh | sh
-bash -cl "uv python install"
+bash -ci "uv python install"
 
 : '
 [poetry]
