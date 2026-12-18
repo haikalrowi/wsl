@@ -14,6 +14,7 @@
   [![req.new](https://www.google.com/s2/favicons?sz=32&domain=req.new)](https://req.new/)
   [![cobalt.tools](https://www.google.com/s2/favicons?sz=32&domain=cobalt.tools)](https://cobalt.tools/)
   [![it-tools.tech](https://www.google.com/s2/favicons?sz=32&domain=it-tools.tech)](https://it-tools.tech/)
+  [![colab.research.google.com](https://www.google.com/s2/favicons?sz=32&domain=colab.research.google.com)](https://colab.research.google.com/)
 - [![google.com/ai](https://www.google.com/s2/favicons?sz=32&domain=google.com)](https://google.com/ai?q=.)
   [![search.brave.com/ask](https://www.google.com/s2/favicons?sz=32&domain=search.brave.com)](https://search.brave.com/ask?q=.)
   [![chat.mistral.ai/chat](https://www.google.com/s2/favicons?sz=32&domain=chat.mistral.ai)](https://chat.mistral.ai/chat?q=.)
