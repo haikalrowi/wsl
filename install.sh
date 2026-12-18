@@ -20,11 +20,15 @@ INSTALLOHMYZSH="false" \
 INSTALLOHMYZSHCONFIG="false" \
 UPGRADEPACKAGES="false" \
 bash src/common-utils/install.sh
-git checkout HEAD src/node &&
-sudo NODEGYPDEPENDENCIES="false" \
-NPMVERSION="latest" \
-bash src/node/install.sh
 )
+
+: '
+[pnpm]
+https://pnpm.io/installation
+https://pnpm.io/cli/runtime
+'
+curl -fsSL https://get.pnpm.io | sh -
+pnpm runtime set node lts -g
 
 : '
 [bun]
