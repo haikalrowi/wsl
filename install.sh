@@ -24,7 +24,6 @@ git checkout HEAD src/node &&
 sudo NODEGYPDEPENDENCIES="false" \
 NPMVERSION="latest" \
 bash src/node/install.sh
-. ~/.bashrc
 )
 
 : '
@@ -37,13 +36,7 @@ curl -fsSL https://bun.com/install | bash
 [playwright]
 https://playwright.dev/docs/browsers#chromium-headless-shell
 '
-npx playwright install chromium --with-deps --only-shell
-
-: '
-[devtunnel]
-https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/get-started?tabs=linux
-curl -sL https://aka.ms/DevTunnelCliInstall | bash
-'
+bash -c "npx --yes playwright install chromium --with-deps --only-shell"
 
 : '
 [cloudflared]
@@ -60,8 +53,7 @@ https://docs.astral.sh/uv/getting-started/installation/#standalone-installer
 https://docs.astral.sh/uv/guides/install-python/#getting-started
 '
 curl -LsSf https://astral.sh/uv/install.sh | sh
-. ~/.bashrc
-uv python install
+bash -c "uv python install"
 
 : '
 [poetry]
@@ -105,30 +97,15 @@ git config --global user.email "$(gh api user --jq '"\(.id)+\(.login)@users.nore
 
 : '
 [docker]
-https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository
+https://docs.docker.com/get-docker/engine/#install
+https://docs.docker.com/engine/install/linux-postinstall/
 '
 (
-sudo apt update
-sudo apt install ca-certificates curl
-sudo install -m 0755 -d /etc/apt/keyrings
-sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
-sudo chmod a+r /etc/apt/keyrings/docker.asc
-
-sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
-Types: deb
-URIs: https://download.docker.com/linux/ubuntu
-Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
-Components: stable
-Architectures: $(dpkg --print-architecture)
-Signed-By: /etc/apt/keyrings/docker.asc
-EOF
-
-sudo apt update
-sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
-
-sudo systemctl status docker
-sudo systemctl start docker
-sudo docker run hello-world
+curl -fsSL https://get.docker.com | sudo sh
+sudo groupadd docker
+sudo usermod -aG docker $USER
+newgrp docker
+docker run hello-world
 )
 
 : 'end'
