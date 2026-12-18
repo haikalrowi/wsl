@@ -28,6 +28,7 @@ https://pnpm.io/cli/runtime
 '
 curl -fsSL https://get.pnpm.io | sh -
 bash -ci "pnpm runtime set node lts -g"
+bash -ci "pnpm add -g npm"
 
 : '
 [bun]
