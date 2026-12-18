@@ -36,7 +36,7 @@ curl -fsSL https://bun.com/install | bash
 [playwright]
 https://playwright.dev/docs/browsers#chromium-headless-shell
 '
-bash -c "npx --yes playwright install chromium --with-deps --only-shell"
+bash -cl "npx --yes playwright install chromium --with-deps --only-shell"
 
 : '
 [cloudflared]
@@ -53,7 +53,7 @@ https://docs.astral.sh/uv/getting-started/installation/#standalone-installer
 https://docs.astral.sh/uv/guides/install-python/#getting-started
 '
 curl -LsSf https://astral.sh/uv/install.sh | sh
-bash -c "uv python install"
+bash -cl "uv python install"
 
 : '
 [poetry]
