@@ -7,7 +7,6 @@ sudo --validate
 : '
 [devcontainers/features]
 https://github.com/devcontainers/features/tree/HEAD/src/common-utils
-https://github.com/devcontainers/features/tree/HEAD/src/node
 '
 (
 DFCU=~/.dfcu &&
@@ -28,7 +27,7 @@ https://pnpm.io/installation
 https://pnpm.io/cli/runtime
 '
 curl -fsSL https://get.pnpm.io | sh -
-pnpm runtime set node lts -g
+bash -cl "pnpm runtime set node lts -g"
 
 : '
 [bun]
