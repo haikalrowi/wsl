@@ -103,7 +103,7 @@ curl -fsSL https://get.docker.com | sudo sh
 sudo groupadd docker
 sudo usermod -aG docker $USER
 newgrp docker
-docker run hello-world
+bash -ci "docker run hello-world"
 )
 
 : 'end'
