@@ -180,6 +180,9 @@
   ```
 
 - ```md
+  docker run --rm --interactive --tty ubuntu bash -ci "
   DEBIAN_FRONTEND=noninteractive apt-get update
   DEBIAN_FRONTEND=noninteractive apt-get install -y sudo curl git
+  exec bash
+  "
   ```
