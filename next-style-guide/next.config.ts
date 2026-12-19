@@ -14,10 +14,11 @@ const nextConfig: NextConfig = {
   // },
   reactCompiler: true,
   // output: "standalone",
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+      },
       "*": {
         condition: {
           query: "?bytes",
@@ -26,6 +27,8 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  cacheComponents: true,
+  partialPrefetching: true,
 };
 
 export default nextConfig;
