@@ -18,6 +18,12 @@
   "contributes": {
     "commands": [
       {
+        "command": "command.evalSelectionInVscode",
+        "category": "command",
+        "title": "eval selection in vscode",
+        "eval": "Promise.resolve(eval(`(async () => { ${vscode.window.activeTextEditor?.document.getText(vscode.window.activeTextEditor.selection)} })()`)).then((output) => !outputChannel.clear() && !outputChannel.appendLine(JSON.stringify(output, null, 2)) && outputChannel.show())"
+      },
+      {
         "command": "command.copySelectionAsJsonString",
         "category": "command",
         "title": "copy selection as json string",
