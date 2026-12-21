@@ -1,0 +1,1 @@
+- https://colab.research.google.com/github/haikalrowi/wsl/blob/HEAD/google-colab/Untitled0.ipynb
