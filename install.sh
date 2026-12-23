@@ -1,7 +1,8 @@
 #!/bin/bash
 
 : 'start'
-START=$(cat /sys/class/net/eth0/statistics/rx_bytes)
+NIC=($(ip route get 1.1.1.1)) NIC=${NIC[4]}
+START=$(cat /sys/class/net/$NIC/statistics/rx_bytes)
 sudo --validate
 
 : '
@@ -9,9 +10,9 @@ sudo --validate
 https://github.com/devcontainers/features/tree/HEAD/src/common-utils
 '
 (
-DFCU=~/.dfcu &&
+DFCU=$(mktemp -d) &&
 git clone --no-checkout --filter=blob:none --depth 1 https://github.com/devcontainers/features.git $DFCU &&
-cd $DFCU
+cd $DFCU &&
 git checkout HEAD src/common-utils &&
 rm -rf src/common-utils/bin src/common-utils/scripts &&
 sudo INSTALLZSH="false" \
@@ -107,5 +108,5 @@ bash -ci "docker run hello-world"
 )
 
 : 'end'
-END=$(cat /sys/class/net/eth0/statistics/rx_bytes)
+END=$(cat /sys/class/net/$NIC/statistics/rx_bytes)
 echo "$(( (END-START)/1024/1024 )) MB"
