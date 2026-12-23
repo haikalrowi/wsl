@@ -188,3 +188,9 @@
   exec bash
   "
   ```
+
+- ```md
+  sudo systemctl stop docker docker.socket containerd
+  sudo rm -rf /var/lib/docker /var/lib/containerd
+  sudo systemctl start docker containerd
+  ```
