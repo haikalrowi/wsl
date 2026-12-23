@@ -166,8 +166,10 @@
 
 - ```md
   CLAUDE="$(ls -d ~/.vscode-server/extensions/anthropic.claude-code-*/resources/native-binary/claude | sort -V | tail -1)"
-  "$CLAUDE" mcp add --transport http Storyblok https://mcp.storyblok.com/mcp
   "$CLAUDE" mcp add --transport http Slack https://mcp.slack.com/mcp --header "Authorization: Bearer xoxp-..."
+  "$CLAUDE" mcp add --transport http Shopify https://setup.shopify.com/mcp
+  "$CLAUDE" mcp add --transport http Storyblok https://mcp.storyblok.com/mcp
+  "$CLAUDE" mcp add --transport http Cloudflare https://mcp.cloudflare.com/mcp
   ```
 
 - https://www.storyblok.com/docs/tooling/mcp-server/setup
