@@ -12,9 +12,9 @@ const fs = require("node:fs"),
       `00${new Date(year, month + 1, 0).getDate()}`.slice(-2),
     ]);
   }),
-  commitPattern = /href="\/(.*?\/commits\?author=.*?)"/g,
   commits = /** @type {Set<string>} */ (new Set()),
-  { delay } = require("#utils/delay.js");
+  { delay } = require("#utils/delay.js"),
+  { commitPattern } = require("#utils/patterns.js");
 Array.from({ length: users.length * dates.length }, (_, index) => {
   return () => {
     const user = users[Math.floor(index / dates.length)],

@@ -4,23 +4,39 @@ const fs = require("node:fs"),
   packages = md`
 @mantine/hooks@^9.0.0
 react-dom@^19.0.0
-react@^19.0.0
+react@^18.0.0
 scheduler@^0.x.x
   `,
-  repositoryPattern =
-    /href="(https:\/\/github\.com\/.*?)".*?i-simple-icons:github/,
   repositories = /** @type {Set<string>} */ (new Set()),
-  { delay } = require("#utils/delay.js");
-Array.from(packages.split(/\s+/).slice(1, -1), (package_) => {
+  { delay } = require("#utils/delay.js"),
+  {
+    gitSuffixPattern,
+    ownerPattern,
+    packagePattern,
+    repositoryPattern,
+    versionPattern,
+    whitespacePattern,
+  } = require("#utils/patterns.js");
+Array.from(packages.split(whitespacePattern).slice(1, -1), (package_) => {
   return () => {
-    return fetch(
-      `https://npmx.dev/package/${package_.replace(/(.+?)@(.+?)/, "$1/v/$2")}`,
-    )
+    return fetch(`https://unpkg.com/${package_}/package.json`)
+      .then((response) => response.text())
+      .then((text) => {
+        const name = package_.replace(packagePattern, "$1");
+        const version = text.match(versionPattern)?.[1];
+        return fetch(`https://registry.npmjs.org/${name}/${version}`);
+      })
       .then((response) => Promise.all([response, response.text()]))
       .then(([response, text]) => {
-        repositories.add(
-          `- ${text.match(repositoryPattern)?.[1]}#_${package_}`,
-        );
+        const path = text
+          .match(repositoryPattern)?.[1]
+          .replace(gitSuffixPattern, "");
+        const repository = path && `https://github.com/${path}`;
+        const [owner, username] = repository?.match(ownerPattern) || [];
+        if (owner) {
+          repositories.add(`- ${owner}##${username}`);
+        }
+        repositories.add(`- ${repository}#?${package_}`);
         console.log(response.url, "ok");
       });
   };
