@@ -1,7 +1,7 @@
 import { getStoryblokApi } from "@/lib/storyblok";
 
-export function StoryblokProvider({ children }: React.PropsWithChildren) {
+export function StoryblokProvider(props: React.PropsWithChildren) {
   getStoryblokApi();
 
-  return children;
+  return props.children;
 }

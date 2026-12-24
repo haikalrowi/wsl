@@ -6,6 +6,6 @@ export const env = {
   // "rewrite": no URL has one. The language comes from a cookie.
   // "rewriteDefault": the default language has none (`/blog`).
   URL_MAPPING_STRATEGY: "redirect" as const,
-  // Next.js `trailingSlash`. Use it in `next.config.ts`: `trailingSlash: env.TRAILING_SLASH`.
+  // Next.js `trailingSlash`.
   TRAILING_SLASH: false,
 };

@@ -1,0 +1,5 @@
+{
+  "scripts": {
+    "registry-diff": "node -e 'console.clear()' && node ./registry-diff.js ../next-style-guide"
+  }
+}
