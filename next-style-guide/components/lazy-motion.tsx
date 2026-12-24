@@ -8,10 +8,10 @@ async function features() {
   return domAnimation;
 }
 
-export function LazyMotion({ children }: React.PropsWithChildren) {
+export function LazyMotion(props: React.PropsWithChildren) {
   return (
     <LazyMotion_ features={features} strict>
-      {children}
+      {props.children}
     </LazyMotion_>
   );
 }
