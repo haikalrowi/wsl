@@ -15,12 +15,12 @@ module.exports = {
   // ["stoe"]
   sponsorPattern: /href="\/([\w-]+)"/g,
 
-  // '"repository":{"url":"git+https://github.com/facebook/react.git"'.match(repositoryPattern)?.[1]
-  // "facebook/react.git"
-  repositoryPattern: /"repository":{[^}]+github\.com[/:]([^"/]+\/[^"/]+)/,
+  // '"repository":{"url":"git+https://github.com/facebook/react.git"'.match(repositoryPattern)?.slice(1)
+  // ["facebook", "react.git"]
+  repositoryPattern: /"repository":{[^}]+github\.com[/:]([^"/]+)\/([^"/]+)/,
 
-  // "facebook/react.git".replace(gitSuffixPattern, "")
-  // "facebook/react"
+  // "react.git".replace(gitSuffixPattern, "")
+  // "react"
   gitSuffixPattern: /\.git$/,
 
   // "https://github.com/facebook/react".match(ownerPattern)

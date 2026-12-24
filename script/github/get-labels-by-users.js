@@ -9,13 +9,9 @@ Array.from(users, (user) => {
     return fetch(`https://github.com/${user}`)
       .then((response) => Promise.all([response, response.text()]))
       .then(([response, text]) => {
-        const details = new Set([
-          `\`${user}\``,
-          ...Array.from(text.matchAll(labelPattern), ([, label]) => label),
-        ]);
-        labels.add(
-          `- ![${user}](https://github.com/${user}.png)<br>(${Array.from(details)})`,
-        );
+        Array.from(text.matchAll(labelPattern), ([, label]) => {
+          labels.add(`- https://github.com/${user}#?${label}`);
+        });
         console.log(response.url, "ok");
       });
   };

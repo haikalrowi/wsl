@@ -17,16 +17,16 @@ const fs = require("node:fs"),
   { commitPattern } = require("#utils/patterns.js");
 Array.from({ length: users.length * dates.length }, (_, index) => {
   return () => {
-    const user = users[Math.floor(index / dates.length)],
-      date = dates[index % dates.length];
+    const user = users[Math.floor(index / dates.length)];
+    const [year, month, day] = dates[index % dates.length];
     return fetch(
-      `https://github.com/${user}?tab=overview&from=${date[0]}-${date[1]}-01&to=${date[0]}-${date[1]}-${date[2]}`,
+      `https://github.com/${user}?tab=overview&from=${year}-${month}-01&to=${year}-${month}-${day}`,
       { headers: { "x-requested-with": "XMLHttpRequest" } },
     )
       .then((response) => Promise.all([response, response.text()]))
       .then(([response, text]) => {
-        Array.from(text.matchAll(commitPattern), ([, commitHref]) => {
-          commits.add(`- https://github.com/${commitHref}`);
+        Array.from(text.matchAll(commitPattern), ([, commit]) => {
+          commits.add(`- https://github.com/${commit}`);
         });
         console.log(response.url, "ok");
       });

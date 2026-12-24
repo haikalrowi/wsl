@@ -1,23 +1,15 @@
 const fs = require("node:fs"),
-  md = String.raw,
   output = `${process.argv[1]}.md`,
-  packages = md`
-@mantine/hooks@^9.0.0
-react-dom@^19.0.0
-react@^18.0.0
-scheduler@^0.x.x
-  `,
+  packages = process.argv.slice(2),
   repositories = /** @type {Set<string>} */ (new Set()),
   { delay } = require("#utils/delay.js"),
   {
     gitSuffixPattern,
-    ownerPattern,
     packagePattern,
     repositoryPattern,
     versionPattern,
-    whitespacePattern,
   } = require("#utils/patterns.js");
-Array.from(packages.split(whitespacePattern).slice(1, -1), (package_) => {
+Array.from(packages, (package_) => {
   return () => {
     return fetch(`https://unpkg.com/${package_}/package.json`)
       .then((response) => response.text())
@@ -28,15 +20,12 @@ Array.from(packages.split(whitespacePattern).slice(1, -1), (package_) => {
       })
       .then((response) => Promise.all([response, response.text()]))
       .then(([response, text]) => {
-        const path = text
-          .match(repositoryPattern)?.[1]
-          .replace(gitSuffixPattern, "");
-        const repository = path && `https://github.com/${path}`;
-        const [owner, username] = repository?.match(ownerPattern) || [];
-        if (owner) {
-          repositories.add(`- ${owner}##${username}`);
+        const [, username, repository] = text.match(repositoryPattern) || [];
+        if (username && repository) {
+          repositories.add(
+            `- https://github.com/${username}/${repository.replace(gitSuffixPattern, "")}##${username}#?${package_}`,
+          );
         }
-        repositories.add(`- ${repository}#?${package_}`);
         console.log(response.url, "ok");
       });
   };

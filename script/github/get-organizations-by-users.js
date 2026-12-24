@@ -10,9 +10,7 @@ Array.from(users, (user) => {
       .then((response) => Promise.all([response, response.text()]))
       .then(([response, text]) => {
         Array.from(text.matchAll(organizationPattern), ([, organization]) => {
-          organizations.add(
-            `- ![${user}](https://github.com/${organization}.png)<br>(\`${organization}\`)`,
-          );
+          organizations.add(`- https://github.com/${organization}#?${user}`);
         });
         console.log(response.url, "ok");
       });

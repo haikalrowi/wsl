@@ -18,10 +18,8 @@ Array.from(
       )
         .then((response) => Promise.all([response, response.text()]))
         .then(([response, text]) => {
-          Array.from(text.matchAll(sponsorPattern), ([, sponsorHref]) => {
-            sponsors.add(
-              `- ![${user} ${filter}](https://github.com/${sponsorHref}.png)<br>(\`${sponsorHref}\`)`,
-            );
+          Array.from(text.matchAll(sponsorPattern), ([, sponsor]) => {
+            sponsors.add(`- https://github.com/${sponsor}#?${user}??${filter}`);
           });
           console.log(response.url, "ok");
         });
