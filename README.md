@@ -150,6 +150,21 @@
   git diff --name-only --relative HEAD | python3 -c 'import os,sys,subprocess,zipfile;git=lambda*arguments:subprocess.check_output(("git",)+arguments,text=True).strip();repository=os.path.basename(git("rev-parse","--show-toplevel"));branch=git("branch","--show-current").replace("/","-")or"branch";name=f"{repository}.{branch}.zip";zip_file=zipfile.ZipFile(name,"w",zipfile.ZIP_DEFLATED,compresslevel=9);[zip_file.write(path)for path in map(str.strip,sys.stdin)if path!=name and os.path.exists(path)];zip_file.close()'
   ```
 
+### `git` commit staged by top-level name
+
+- ```md
+  user_name="$(git log -1 --format=%an)"
+  user_email="$(git log -1 --format=%ae)"
+  tree="$(git write-tree)"
+  index="$(git rev-parse --absolute-git-dir)/index.commit"
+  for name in $(git diff-tree --name-only HEAD "$tree")
+  do
+  GIT_INDEX_FILE="$index" git read-tree HEAD
+  GIT_INDEX_FILE="$index" git reset --quiet "$tree" -- ":/$name"
+  GIT_INDEX_FILE="$index" git -c user.name="$user_name" -c user.email="$user_email" commit --message "$name"
+  done
+  ```
+
 ### `image/*` to `.avif`
 
 - ```md
