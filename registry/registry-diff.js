@@ -15,6 +15,6 @@ registry.items
         file.path,
         file.target.replace("~", target),
       ],
-      { cwd: __dirname, stdio: "inherit" },
+      { stdio: "inherit" },
     );
   });
