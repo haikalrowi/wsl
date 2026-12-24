@@ -1,6 +1,6 @@
 const fs = require("node:fs"),
   output = `${process.argv[1]}.md`,
-  commits = /** @type {Set<string>} */ (new Set()),
+  rcs = /** @type {Set<string>} */ (new Set()),
   { djb2 } = require("#utils/djb2.js"),
   { lcg } = require("#utils/lcg.js"),
   random = lcg(djb2("")),
@@ -30,12 +30,12 @@ Array.from({ length: 100 }, (_, index) => {
       .then((json) => {
         console.log(index, rc, json);
         if (json) {
-          commits.add(JSON.stringify([index, rc, json]));
+          rcs.add(JSON.stringify([index, rc, json]));
         }
       });
   };
 })
   .reduce((a, b) => a.then(b).then(() => delay(3072)), Promise.resolve())
   .then(() => {
-    fs.writeFileSync(output, Array.from(commits).sort().join("\n"));
+    fs.writeFileSync(output, Array.from(rcs).sort().join("\n"));
   });
