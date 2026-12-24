@@ -1,6 +1,6 @@
-const fs = require("fs"),
-  path = require("path"),
-  os = require("os");
+const fs = require("node:fs"),
+  path = require("node:path"),
+  os = require("node:os");
 const packageJson = require("./package.json");
 
 const extensionsDir = path.join(os.homedir(), process.argv[2], "extensions");

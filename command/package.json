@@ -10,10 +10,10 @@
     "onStartupFinished"
   ],
   "scripts": {
-    "link:code": "node link.js .vscode",
-    "link:remote": "node link.js .vscode-server",
-    "link:codium": "node link.js .vscode-oss",
-    "link:insiders": "node link.js .vscode-insiders"
+    "link-vscode": "node link.js .vscode",
+    "link-vscode-server": "node link.js .vscode-server",
+    "link-vscode-oss": "node link.js .vscode-oss",
+    "link-vscode-insiders": "node link.js .vscode-insiders"
   },
   "contributes": {
     "commands": [
