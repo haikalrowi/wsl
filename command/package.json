@@ -33,13 +33,19 @@
         "command": "command.runSelectionAsTask",
         "category": "command",
         "title": "run selection as task",
-        "eval": "vscode.window.activeTextEditor && !vscode.window.activeTextEditor.selection.isEmpty && vscode.tasks.executeTask(new vscode.Task({ type: 'shell' }, vscode.TaskScope.Global, 'command.runSelectionAsTask', 'command', new vscode.ShellExecution(vscode.window.activeTextEditor.document.getText(vscode.window.activeTextEditor.selection))))"
+        "eval": "vscode.window.activeTextEditor && !vscode.window.activeTextEditor.selection.isEmpty && vscode.window.showOpenDialog({ canSelectFiles: false, canSelectFolders: true }).then(([uri] = []) => uri && vscode.tasks.executeTask(new vscode.Task({ type: 'shell' }, vscode.TaskScope.Global, 'command.runSelectionAsTask', 'command', new vscode.ShellExecution(vscode.window.activeTextEditor.document.getText(vscode.window.activeTextEditor.selection), { cwd: uri.fsPath }))))"
       },
       {
         "command": "command.pinEditor",
         "category": "command",
         "title": "pin editor",
         "eval": "vscode.commands.executeCommand('workbench.action.pinEditor')"
+      },
+      {
+        "command": "command.createTerminalEditor",
+        "category": "command",
+        "title": "create terminal editor",
+        "eval": "vscode.commands.executeCommand('workbench.action.createTerminalEditor')"
       },
       {
         "command": "command.gitDiffHead",
