@@ -104,7 +104,7 @@
 ### open vscode
 
 - ```md
-  code --install-extension ms-vscode-remote.remote-wsl; code --remote wsl+default
+  New-Item -Path "$env:APPDATA\Code\User" -ItemType Directory; Invoke-WebRequest -Uri "https://github.com/haikalrowi/wsl/raw/HEAD/.vscode/settings.json" -OutFile "$env:APPDATA\Code\User\settings.json"; code --install-extension ms-vscode-remote.remote-wsl; code --remote wsl+default
   ```
 
 ### unregister wsl and remove vscode user data
