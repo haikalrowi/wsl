@@ -111,7 +111,7 @@
 ### unregister wsl and remove vscode user data
 
 - ```md
-  wsl --shutdown; wsl --unregister Ubuntu; Remove-Item -Path $env:APPDATA\Code -Recurse; Remove-Item -Path $env:USERPROFILE\.vscode -Recurse
+  wsl --shutdown; wsl --unregister Ubuntu; Remove-Item -Path "$env:APPDATA\Code", "$env:USERPROFILE\.vscode" -Recurse
   ```
 
 <details>
@@ -127,17 +127,21 @@
   ```
 
 - ```md
-  Remove-Item -Path $env:APPDATA\Code -Recurse
-  ```
-
-- ```md
-  Remove-Item -Path $env:USERPROFILE\.vscode -Recurse
+  Remove-Item -Path "$env:APPDATA\Code", "$env:USERPROFILE\.vscode" -Recurse
   ```
 
 </details>
 
 - https://learn.microsoft.com/en-us/windows/wsl/basic-commands
 - https://code.visualstudio.com/docs/setup/uninstall#_clean-uninstall
+
+### remove zed user data
+
+- ```md
+  Remove-Item -Path "$env:APPDATA\Zed", "$env:LOCALAPPDATA\Zed" -Recurse
+  ```
+
+- https://zed.dev/docs/uninstall#removing-user-data-optional-1
 
 ## on wsl (bash)
 
