@@ -1,0 +1,17 @@
+{
+  "name": "hono-style-guide",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "tsx watch scripts/server.js",
+    "start": "tsx scripts/server.js"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.0.0",
+    "hono": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "tsx": "^4",
+    "typescript": "^7"
+  }
+}
