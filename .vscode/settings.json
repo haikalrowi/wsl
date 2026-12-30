@@ -1,0 +1,7 @@
+{
+  "chat.disableAIFeatures": true,
+  "diffEditor.hideUnchangedRegions.enabled": true,
+  "diffEditor.ignoreTrimWhitespace": false,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "git.autofetch": true
+}

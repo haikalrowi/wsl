@@ -1,13 +1,13 @@
 {
   "recommendations": [
-    // "astral-sh.ty",
     "bradlc.vscode-tailwindcss",
-    // "charliermarsh.ruff",
-    // "dbaeumer.vscode-eslint",
     "esbenp.prettier-vscode",
     "oxc.oxc-vscode",
     "streetsidesoftware.code-spell-checker",
     "TypeScriptTeam.native-preview"
     // "anthropic.claude-code"
+    // "astral-sh.ty",
+    // "charliermarsh.ruff",
+    // "dbaeumer.vscode-eslint",
   ]
 }
