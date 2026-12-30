@@ -1,0 +1,79 @@
+{
+  "name": "command",
+  "publisher": "wsl",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.0.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "scripts": {
+    "link-vscode": "node link.js .vscode",
+    "link-vscode-server": "node link.js .vscode-server",
+    "link-vscode-oss": "node link.js .vscode-oss",
+    "link-vscode-insiders": "node link.js .vscode-insiders"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "command.evalSelectionInVscode",
+        "category": "command",
+        "title": "eval selection in vscode",
+        "eval": "Promise.resolve(eval(`(async () => { ${vscode.window.activeTextEditor?.document.getText(vscode.window.activeTextEditor.selection)} })()`)).then((output) => !outputChannel.clear() && !outputChannel.appendLine(JSON.stringify(output, null, 2)) && outputChannel.show())"
+      },
+      {
+        "command": "command.copySelectionAsJsonString",
+        "category": "command",
+        "title": "copy selection as json string",
+        "eval": "vscode.window.activeTextEditor && vscode.env.clipboard.writeText(JSON.stringify(vscode.window.activeTextEditor.document.getText(vscode.window.activeTextEditor.selection)))"
+      },
+      {
+        "command": "command.runSelectionAsTask",
+        "category": "command",
+        "title": "run selection as task",
+        "eval": "vscode.window.activeTextEditor && !vscode.window.activeTextEditor.selection.isEmpty && vscode.window.showOpenDialog({ canSelectFiles: false, canSelectFolders: true }).then(([uri] = []) => uri && vscode.tasks.executeTask(new vscode.Task({ type: 'shell' }, vscode.TaskScope.Global, '', 'command', new vscode.ShellExecution(vscode.window.activeTextEditor.document.getText(vscode.window.activeTextEditor.selection), { cwd: uri.fsPath }))))"
+      },
+      {
+        "command": "command.pinEditor",
+        "category": "command",
+        "title": "pin editor",
+        "eval": "vscode.commands.executeCommand('workbench.action.pinEditor')"
+      },
+      {
+        "command": "command.createTerminalEditor",
+        "category": "command",
+        "title": "create terminal editor",
+        "eval": "vscode.commands.executeCommand('workbench.action.createTerminalEditor')"
+      },
+      {
+        "command": "command.gitDiffHead",
+        "category": "command",
+        "title": "git diff head",
+        "program": "git",
+        "args": [
+          "--no-pager",
+          "diff",
+          "HEAD",
+          "--",
+          "${file}"
+        ]
+      },
+      {
+        "command": "command.gitDiffHeadOutput",
+        "category": "command",
+        "title": "git diff head output",
+        "program": "git",
+        "args": [
+          "--no-pager",
+          "diff",
+          "HEAD",
+          "--output=${file}.diff",
+          "--",
+          "${file}"
+        ]
+      }
+    ]
+  }
+}
