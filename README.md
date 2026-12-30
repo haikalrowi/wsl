@@ -6,6 +6,7 @@
 
 - [![grep.app](https://www.google.com/s2/favicons?sz=32&domain=grep.app)](https://grep.app/)
   [![prettier.io/playground](https://www.google.com/s2/favicons?sz=32&domain=prettier.io)](https://prettier.io/playground)
+  [![play.ruff.rs](https://www.google.com/s2/favicons?sz=32&domain=play.ruff.rs)](https://play.ruff.rs/)
   [![dprint.dev/playground](https://www.google.com/s2/favicons?sz=32&domain=dprint.dev)](https://dprint.dev/playground#plugin/shfmt)
   [![play.tailwindcss.com](https://www.google.com/s2/favicons?sz=32&domain=play.tailwindcss.com)](https://play.tailwindcss.com/)
   [![colors.eva.design](https://www.google.com/s2/favicons?sz=32&domain=colors.eva.design)](https://colors.eva.design/)
@@ -143,11 +144,11 @@
 ### `git` to `.zip`
 
 - ```
-  git ls-files --cached --others --exclude-standard | python3 -c 'import os,sys,subprocess,zipfile;git=lambda*arguments:subprocess.check_output(("git",)+arguments,text=True).strip();repository=os.path.basename(git("rev-parse","--show-toplevel"));branch=git("branch","--show-current").replace("/","-")or"branch";name=f"{repository}.{branch}.zip";zip_file=zipfile.ZipFile(name,"w",zipfile.ZIP_DEFLATED,compresslevel=9);[zip_file.write(path)for path in map(str.strip,sys.stdin)if path!=name and os.path.exists(path)];zip_file.close()'
+  python3 -c 'import os,subprocess,zipfile;git=lambda*arguments:subprocess.check_output(("git",)+arguments,text=True).strip();repository=os.path.basename(git("rev-parse","--show-toplevel"));branch=git("branch","--show-current").replace("/","-")or"branch";name=f"{repository}-{branch}.zip";zip_file=zipfile.ZipFile(name,"w",zipfile.ZIP_DEFLATED,compresslevel=9);[zip_file.write(path)for path in git("ls-files","--cached","--others","--exclude-standard").splitlines()if path!=name and os.path.exists(path)];zip_file.close()'
   ```
 
 - ```
-  git diff --name-only --relative HEAD | python3 -c 'import os,sys,subprocess,zipfile;git=lambda*arguments:subprocess.check_output(("git",)+arguments,text=True).strip();repository=os.path.basename(git("rev-parse","--show-toplevel"));branch=git("branch","--show-current").replace("/","-")or"branch";name=f"{repository}.{branch}.zip";zip_file=zipfile.ZipFile(name,"w",zipfile.ZIP_DEFLATED,compresslevel=9);[zip_file.write(path)for path in map(str.strip,sys.stdin)if path!=name and os.path.exists(path)];zip_file.close()'
+  python3 -c 'import os,subprocess,zipfile;git=lambda*arguments:subprocess.check_output(("git",)+arguments,text=True).strip();repository=os.path.basename(git("rev-parse","--show-toplevel"));branch=git("branch","--show-current").replace("/","-")or"branch";name=f"{repository}-{branch}.zip";zip_file=zipfile.ZipFile(name,"w",zipfile.ZIP_DEFLATED,compresslevel=9);[zip_file.write(path)for path in git("diff","--name-only","--relative","HEAD").splitlines()if path!=name and os.path.exists(path)];zip_file.close()'
   ```
 
 ### `git` commit staged by top-level name
@@ -168,8 +169,7 @@
 ### `image/*` to `.avif`
 
 - ```md
-  pnpm add --save-dev sharp
-  node -e '["./"].forEach(folder=>require("node:fs").readdirSync(folder).filter(file=>[require("sharp").format.jpeg.input.fileSuffix,require("sharp").format.png.input.fileSuffix,require("sharp").format.webp.input.fileSuffix].flat().includes(require("node:path").extname(file))).forEach(file=>require("sharp")(folder+file).avif({quality:50,effort:7}).toFile(folder+file.replace(require("node:path").extname(file),".avif"))))'
+  node -e '!require("node:child_process").execFileSync("pnpm",["add","--save-dev","sharp"],{stdio:"inherit"})&&(fileSuffixes=["jpeg","png","webp"].map(format=>require("sharp").format[format].input.fileSuffix).flat())&&require("node:fs").readdirSync(process.argv[1]).forEach(file=>(filePath=require("node:path").resolve(process.argv[1],file))&&(fileExtension=require("node:path").extname(filePath))&&fileSuffixes.includes(fileExtension.toLowerCase())&&!console.log(filePath)&&require("sharp")(filePath).avif({quality:50,effort:7}).toFile(filePath.replace(fileExtension,".avif")))' ./
   ```
 
 ### mcp
