@@ -33,7 +33,7 @@ module.exports = {
 
   // "@mantine/hooks@^9.0.0".replace(packagePattern, "$1")
   // "@mantine/hooks"
-  packagePattern: /^(@?[^@]+)@(.+)$/,
+  packagePattern: /^(.+)@([^@]+)$/,
 
   // '"version": "19.3.1"'.match(versionPattern)?.[1]
   // "19.3.1"
