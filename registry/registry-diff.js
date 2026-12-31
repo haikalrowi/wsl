@@ -1,11 +1,11 @@
-const childProcess = require("node:child_process"),
+const child_process = require("node:child_process"),
   registry = require("./registry.json"),
   target = process.argv[2];
 registry.items
   .map((item) => item.files || [])
   .flat()
   .forEach((file) => {
-    childProcess.spawnSync(
+    child_process.spawnSync(
       "git",
       [
         "--no-pager",
