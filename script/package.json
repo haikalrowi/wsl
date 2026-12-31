@@ -3,6 +3,7 @@
     "#utils/*": "./utils/*"
   },
   "scripts": {
+    "worker": "node -e 'console.clear()' && node ./worker.js @vercel/og@^1.0.0",
     "claude-get-rc": "node -e 'console.clear()' && node ./claude/get-rc.js",
     "github-get-commits-by-users": "node -e 'console.clear()' && node ./github/get-commits-by-users.js t3dotgg",
     "github-get-labels-by-users": "node -e 'console.clear()' && node ./github/get-labels-by-users.js t3dotgg",

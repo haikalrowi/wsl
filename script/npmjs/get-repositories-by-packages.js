@@ -1,4 +1,5 @@
 const fs = require("node:fs"),
+  worker_threads = require("node:worker_threads"),
   output = `${process.argv[1]}.md`,
   packages = process.argv.slice(2),
   repositories = /** @type {Set<string>} */ (new Set()),
@@ -26,11 +27,14 @@ Array.from(packages, (package_) => {
             `- https://github.com/${username}/${repository.replace(gitSuffixPattern, "")}##${username}#?${package_}`,
           );
         }
+        worker_threads.parentPort?.postMessage([username]);
         console.log(response.url, "ok");
       });
   };
 })
   .reduce((a, b) => a.then(b).then(() => delay()), Promise.resolve())
   .then(() => {
-    fs.writeFileSync(output, Array.from(repositories).sort().join("\n"));
+    if (worker_threads.isMainThread) {
+      fs.writeFileSync(output, Array.from(repositories).sort().join("\n"));
+    }
   });
