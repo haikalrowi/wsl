@@ -10,12 +10,12 @@ const fs = require("node:fs"),
     repositoryPattern,
     versionPattern,
   } = require("#utils/patterns.js");
-Array.from(packages, (package_) => {
+Array.from(packages, (package2) => {
   return () => {
-    return fetch(`https://unpkg.com/${package_}/package.json`)
+    return fetch(`https://unpkg.com/${package2}/package.json`)
       .then((response) => response.text())
       .then((text) => {
-        const name = package_.replace(packagePattern, "$1");
+        const name = package2.replace(packagePattern, "$1");
         const version = text.match(versionPattern)?.[1];
         return fetch(`https://registry.npmjs.org/${name}/${version}`);
       })
@@ -23,11 +23,12 @@ Array.from(packages, (package_) => {
       .then(([response, text]) => {
         const [, username, repository] = text.match(repositoryPattern) || [];
         if (username && repository) {
+          const git = repository.replace(gitSuffixPattern, "");
           repositories.add(
-            `- https://github.com/${username}/${repository.replace(gitSuffixPattern, "")}##${username}#?${package_}`,
+            `- https://github.com/${username}/${git}##${username}#?${package2}`,
           );
+          worker_threads.parentPort?.postMessage([username, git, package2]);
         }
-        worker_threads.parentPort?.postMessage([username]);
         console.log(response.url, "ok");
       });
   };

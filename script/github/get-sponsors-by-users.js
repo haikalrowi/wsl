@@ -1,25 +1,30 @@
 const fs = require("node:fs"),
+  worker_threads = require("node:worker_threads"),
   output = `${process.argv[1]}.md`,
-  users = process.argv.slice(2),
+  usernames = process.argv.slice(2),
   filters = ["active", "inactive"],
   sponsors = /** @type {Set<string>} */ (new Set()),
   { delay } = require("#utils/delay.js"),
   { paginationPattern, sponsorPattern } = require("#utils/patterns.js");
-Array.from({ length: users.length * filters.length }, (_, index) => {
-  const user = users[Math.floor(index / filters.length)],
+Array.from({ length: usernames.length * filters.length }, (_, index) => {
+  const username = usernames[Math.floor(index / filters.length)],
     filter = filters[index % filters.length];
   /** @returns {Promise<void>} */
   return function getSponsors(/** @type {string | void} */ page = "1") {
     return fetch(
-      `https://github.com/sponsors/${user}/sponsors_partial?filter=${filter}&page=${page}`,
+      `https://github.com/sponsors/${username}/sponsors_partial?filter=${filter}&page=${page}`,
+      { redirect: "manual" },
     )
       .then((response) => Promise.all([response, response.text()]))
       .then(([response, text]) => {
-        const nextPage = text.match(paginationPattern)?.[1];
         Array.from(text.matchAll(sponsorPattern), ([, sponsor]) => {
-          sponsors.add(`- https://github.com/${sponsor}#?${user}??${filter}`);
+          sponsors.add(
+            `- https://github.com/${sponsor}#?${username}??${filter}`,
+          );
+          worker_threads.parentPort?.postMessage([username, sponsor, filter]);
         });
         console.log(response.url, "ok");
+        const nextPage = text.match(paginationPattern)?.[1];
         if (nextPage) {
           return delay().then(() => getSponsors(nextPage));
         }
@@ -28,5 +33,7 @@ Array.from({ length: users.length * filters.length }, (_, index) => {
 })
   .reduce((a, b) => a.then(b).then(() => delay()), Promise.resolve())
   .then(() => {
-    fs.writeFileSync(output, Array.from(sponsors).sort().join("\n"));
+    if (worker_threads.isMainThread) {
+      fs.writeFileSync(output, Array.from(sponsors).sort().join("\n"));
+    }
   });

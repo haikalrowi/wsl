@@ -13,7 +13,7 @@ module.exports = {
 
   // Array.from('href="/stoe" href="/stoe/repo"'.matchAll(sponsorPattern), ([, href]) => href)
   // ["stoe"]
-  sponsorPattern: /href="\/([\w-]+)"/g,
+  sponsorPattern: /href="\/([\w-]+)".+alt="@\1"/g,
 
   // 'data-pagination-src=/sponsors/stoe/sponsors_partial?filter=active&amp;page=2'.match(paginationPattern)?.[1]
   // "2"
