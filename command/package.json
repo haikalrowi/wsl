@@ -48,31 +48,16 @@
         "eval": "vscode.commands.executeCommand('workbench.action.createTerminalEditor')"
       },
       {
-        "command": "command.gitDiffHead",
+        "command": "command.showGitDiff",
         "category": "command",
-        "title": "git diff head",
-        "program": "git",
-        "args": [
-          "--no-pager",
-          "diff",
-          "HEAD",
-          "--",
-          "${file}"
-        ]
+        "title": "show git diff",
+        "eval": "Promise.all(['original', 'modified'].map((side, index) => vscode.workspace.openTextDocument(vscode.window.tabGroups.activeTabGroup.activeTab.input[side]).then((document) => vscode.workspace.encode(document.getText())).then((bytes) => vscode.workspace.fs.writeFile(vscode.Uri.joinPath(vscode.Uri.file(os.tmpdir()), 'ab'[index]), bytes)))).then(() => (listener = vscode.tasks.onDidEndTaskProcess(({ execution }) => execution.task.name === 'diff' && (listener.dispose(), vscode.workspace.fs.readFile(vscode.Uri.joinPath(vscode.Uri.file(os.tmpdir()), 'ab.diff')).then((bytes) => vscode.workspace.decode(bytes)).then((output) => !outputChannel.clear() && !outputChannel.appendLine(output) && outputChannel.show())))) && vscode.tasks.executeTask(Object.assign(new vscode.Task({ type: 'process' }, vscode.TaskScope.Global, '', 'command', new vscode.ProcessExecution('git', ['diff', '--no-index', '--output=ab.diff', 'a', 'b'], { cwd: os.tmpdir() })), { presentationOptions: { reveal: vscode.TaskRevealKind.Never } })))"
       },
       {
-        "command": "command.gitDiffHeadOutput",
+        "command": "command.copyGitDiff",
         "category": "command",
-        "title": "git diff head output",
-        "program": "git",
-        "args": [
-          "--no-pager",
-          "diff",
-          "HEAD",
-          "--output=${file}.diff",
-          "--",
-          "${file}"
-        ]
+        "title": "copy git diff",
+        "eval": "Promise.all(['original', 'modified'].map((side, index) => vscode.workspace.openTextDocument(vscode.window.tabGroups.activeTabGroup.activeTab.input[side]).then((document) => vscode.workspace.encode(document.getText())).then((bytes) => vscode.workspace.fs.writeFile(vscode.Uri.joinPath(vscode.Uri.file(os.tmpdir()), 'ab'[index]), bytes)))).then(() => (listener = vscode.tasks.onDidEndTaskProcess(({ execution }) => execution.task.name === 'diff' && (listener.dispose(), vscode.workspace.fs.readFile(vscode.Uri.joinPath(vscode.Uri.file(os.tmpdir()), 'ab.diff')).then((bytes) => vscode.workspace.decode(bytes)).then((output) => vscode.env.clipboard.writeText(output))))) && vscode.tasks.executeTask(Object.assign(new vscode.Task({ type: 'process' }, vscode.TaskScope.Global, '', 'command', new vscode.ProcessExecution('git', ['diff', '--no-index', '--output=ab.diff', 'a', 'b'], { cwd: os.tmpdir() })), { presentationOptions: { reveal: vscode.TaskRevealKind.Never } })))"
       }
     ]
   }

@@ -1,33 +1,25 @@
+const os = require("node:os");
 const vm = require("node:vm");
 const vscode = require("vscode");
 const packageJson = require("./package.json");
 
 const outputChannel = vscode.window.createOutputChannel(packageJson.name);
-const vmContext = vm.createContext({
-  vscode: vscode,
-  JSON: JSON,
-  outputChannel: outputChannel,
-});
 
 async function runCommand(
   /** @type {(typeof packageJson)['contributes']['commands'][number]} */ command,
 ) {
   if (command.eval) {
-    await Promise.resolve(vm.runInContext(command.eval, vmContext));
-  } else if (command.program) {
-    const task = new vscode.Task(
-      {
-        type: "shell",
-        command: command.command,
-      },
-      vscode.TaskScope.Global,
-      command.title,
-      packageJson.name,
-      new vscode.ShellExecution(command.program, command.args, {
-        cwd: "${fileWorkspaceFolder}",
-      }),
+    await Promise.resolve(
+      vm.runInContext(
+        command.eval,
+        vm.createContext({
+          os: os,
+          vscode: vscode,
+          JSON: JSON,
+          outputChannel: outputChannel,
+        }),
+      ),
     );
-    await vscode.tasks.executeTask(task);
   }
 }
 
