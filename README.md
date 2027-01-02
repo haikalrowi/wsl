@@ -157,17 +157,8 @@
 
 ### `git` commit staged by top-level name
 
-- ```md
-  user_name="$(git log -1 --format=%an)"
-  user_email="$(git log -1 --format=%ae)"
-  tree="$(git write-tree)"
-  index="$(git rev-parse --absolute-git-dir)/index.commit"
-  for name in $(git diff-tree --name-only HEAD "$tree")
-  do
-  GIT_INDEX_FILE="$index" git read-tree HEAD
-  GIT_INDEX_FILE="$index" git reset --quiet "$tree" -- ":/$name"
-  GIT_INDEX_FILE="$index" git -c user.name="$user_name" -c user.email="$user_email" commit --message "$name"
-  done
+- ```
+  python3 -c 'import os,subprocess;git=lambda*arguments,environment=None:subprocess.check_output(("git",)+arguments,text=True,env=environment).strip();user_name,user_email,tree,index=git("log","-1","--format=%an"),git("log","-1","--format=%ae"),git("write-tree"),os.path.join(git("rev-parse","--absolute-git-dir"),"index.commit");environment={**os.environ,"GIT_INDEX_FILE":index};[git("read-tree","HEAD",environment=environment)+git("reset","--quiet",tree,"--",f":/{name}",environment=environment)+git("-c",f"user.name={user_name}","-c",f"user.email={user_email}","commit","--message",name,environment=environment)for name in git("diff-tree","-z","--name-only","HEAD",tree).split("\0")if name];os.path.exists(index)and os.remove(index)'
   ```
 
 ### `image/*` to `.avif`
