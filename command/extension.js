@@ -1,3 +1,4 @@
+const child_process = require("node:child_process");
 const os = require("node:os");
 const vm = require("node:vm");
 const vscode = require("vscode");
@@ -13,6 +14,7 @@ async function runCommand(
       vm.runInContext(
         command.eval,
         vm.createContext({
+          child_process: child_process,
           os: os,
           vscode: vscode,
           JSON: JSON,
@@ -43,16 +45,9 @@ module.exports = {
                 );
               },
               (error) => {
-                if (
-                  error &&
-                  typeof error === "object" &&
-                  "name" in error &&
-                  "message" in error
-                ) {
-                  vscode.window.showErrorMessage(
-                    `${error.name}: ${error.message} (${item.title})`,
-                  );
-                }
+                vscode.window.showErrorMessage(
+                  `${error.name}: ${error.message} (${item.title})`,
+                );
               },
             );
         }),
