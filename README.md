@@ -34,7 +34,7 @@
 
 ## on windows (powershell)
 
-### `.wslconfig`
+### `%USERPROFILE%\.wslconfig`
 
 - ```md
   [wsl2]
@@ -52,7 +52,7 @@
 
 - https://learn.microsoft.com/en-us/windows/wsl/wsl-config#wslconfig
 
-### `.cloud-init/default.user-data`
+### `%USERPROFILE%\.cloud-init\default.user-data`
 
 - ```yaml
   #cloud-config
